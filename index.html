@@ -117,6 +117,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 /* ---------- book ---------- */
 .book .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:start}
 .book .cover{position:sticky;top:96px;justify-self:center}
+.book-subtitle{font-family:var(--sans);font-size:.95rem;font-weight:600;letter-spacing:.04em;color:var(--fig);margin:-14px 0 22px}
 .pull{font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.3;font-style:italic;color:var(--fig);margin:0 0 28px;max-width:24ch}
 .gardens{list-style:none;margin:28px 0 36px;padding:0;border-top:1px solid rgba(42,36,32,.2)}
 .gardens li{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(42,36,32,.2);font-size:1.05rem;line-height:1.5}
@@ -280,6 +281,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
         <div>
           <h2>The Eden Within</h2>
+          <p class="book-subtitle">Guarding the Garden of Your Heart</p>
           <p class="pull">What if Eden was never just a location, but a condition of the heart?</p>
           <p>In <em>The Eden Within</em>, I take readers through three gardens: Eden, Gethsemane, and the garden of the heart. In each one, a person decides between their own desires and the will of God.</p>
           <p>This book is for the believer struggling in secret, the young person overwhelmed by desires they cannot control, and anyone who hungers for deeper intimacy with God.</p>
@@ -296,8 +298,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
             <h3>Get The Eden Within</h3>
             <p class="by">by Frederick E. Apaloo</p>
             <div class="stack when-live">
-              <a class="btn solid" id="amazon-btn" href="#" target="_blank" rel="noopener">Buy on Amazon</a>
-              <a class="btn ghost" id="kindle-btn" href="#" target="_blank" rel="noopener">Get the Kindle edition</a>
+              <a class="btn solid" id="amazon-btn" href="#" target="_blank" rel="noopener">Paperback · US$8.99</a>
+              <a class="btn ghost" id="kindle-btn" href="#" target="_blank" rel="noopener">Kindle eBook · US$4.99</a>
             </div>
             <div class="stack when-soon"><span class="soon-tag">Coming to Amazon soon</span></div>
             <p class="note when-soon">Want to hear the day it goes live? <a href="mailto:frederickapaloo88@gmail.com?subject=Notify%20me%20about%20The%20Eden%20Within">Email me</a> and I'll let you know.</p>
@@ -519,8 +521,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
    1. LINKS: paste these when they are ready. Empty = "coming soon" state.
    =================================================================== */
 var LINKS = {
-  amazon: "https://www.amazon.com/dp/B0GX2WJGBL",
-  kindle: ""    // optional
+  amazon: "https://www.amazon.com/dp/9988428545",
+  kindle: "https://www.amazon.com/dp/B0GX2WJGBL"
 };
 
 /* ===================================================================
