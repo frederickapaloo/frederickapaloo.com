@@ -143,6 +143,10 @@ section{padding:clamp(64px,9vw,112px) 0}
 .plates-mark small{font-family:var(--sans);font-size:.78rem;letter-spacing:.2em;color:var(--dew);margin-top:14px}
 @media(max-width:860px){.plates-teaser-inner{grid-template-columns:1fr}.plates-mark{min-height:160px}.plates-mark span{font-size:5rem}}
 
+/* ---------- gallery ---------- */
+.gallery{background:var(--dew)}
+.gallery .ministry-intro{max-width:68ch}
+
 /* ---------- about ---------- */
 .about{background:var(--fig);color:var(--dew)}
 .about .grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(32px,6vw,88px);align-items:center}
@@ -239,11 +243,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <nav aria-label="Main">
       <ul id="menu">
         <li><a class="link" href="#ministry">Ministry</a></li>
-                <li><a class="link" href="#projects">Projects</a></li>
-        <li><a class="link" href="#teachings">Teachings</a></li>
-        <li><a class="link" href="#podcast">Podcast</a></li>
         <li><a class="link" href="#about">About</a></li>
         <li><a class="link" href="#book">Books</a></li>
+        <li><a class="link" href="#teachings">Teachings</a></li>
+        <li><a class="link" href="#podcast">Podcast</a></li>
+        <li><a class="link" href="#projects">Projects</a></li>
+        <li><a class="link" href="#gallery">Gallery</a></li>
         <li><a class="link" href="#connect">Connect</a></li>
       </ul>
     </nav>
@@ -294,6 +299,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
           <p style="margin-top:18px"><a class="btn dark" href="100-plates-of-love.html">Explore the initiative</a></p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ MINISTRY GALLERY ============ -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <p class="eyebrow">Ministry in moments</p>
+      <h2>Snapshots of faith in action.</h2>
+      <p class="ministry-intro">A growing collection of moments from preaching, teaching, ministry gatherings and community outreach. Photographs and event highlights will be added here as they become available.</p>
     </div>
   </section>
 
