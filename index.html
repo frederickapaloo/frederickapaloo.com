@@ -132,6 +132,17 @@ section{padding:clamp(64px,9vw,112px) 0}
 .buy:not(.live) .when-live{display:none}
 .soon-tag{display:block;background:var(--gold);color:var(--moss);font-family:var(--sans);font-weight:600;padding:14px 26px;border-radius:999px;text-align:center}
 
+/* ---------- 100 Plates of Love feature ---------- */
+.plates-teaser{background:var(--mist)}
+.plates-teaser-inner{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,6vw,80px);align-items:center}
+.plates-teaser h2{margin-bottom:8px}
+.plates-tagline{font-family:var(--sans);font-weight:600;letter-spacing:.04em;color:var(--fig);margin:0 0 18px}
+.plates-teaser-inner>div:first-child>p:not(.eyebrow):not(.plates-tagline){max-width:58ch}
+.plates-mark{min-height:230px;border-radius:18px;background:var(--moss);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(217,164,65,.35)}
+.plates-mark span{font-family:var(--serif);font-size:clamp(5rem,12vw,8rem);line-height:1;font-weight:500;letter-spacing:-.07em}
+.plates-mark small{font-family:var(--sans);font-size:.78rem;letter-spacing:.2em;color:var(--dew);margin-top:14px}
+@media(max-width:860px){.plates-teaser-inner{grid-template-columns:1fr}.plates-mark{min-height:160px}.plates-mark span{font-size:5rem}}
+
 /* ---------- about ---------- */
 .about{background:var(--fig);color:var(--dew)}
 .about .grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(32px,6vw,88px);align-items:center}
@@ -228,6 +239,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <nav aria-label="Main">
       <ul id="menu">
         <li><a class="link" href="#ministry">Ministry</a></li>
+        <li><a class="link" href="/100-plates-of-love.html">100 Plates of Love</a></li>
         <li><a class="link" href="#projects">Projects</a></li>
         <li><a class="link" href="#teachings">Teachings</a></li>
         <li><a class="link" href="#podcast">Podcast</a></li>
