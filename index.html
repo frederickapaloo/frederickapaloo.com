@@ -358,11 +358,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
             <h3>Get The Eden Within</h3>
             <p class="by">by Frederick E. Apaloo</p>
             <div class="stack when-live">
-              <a class="btn solid" id="amazon-btn" href="#" target="_blank" rel="noopener">Paperback · US$8.99</a>
-              <a class="btn ghost" id="kindle-btn" href="#" target="_blank" rel="noopener">Kindle eBook · US$4.99</a>
+              <a class="btn solid" id="kindle-btn" href="#" target="_blank" rel="noopener">Kindle eBook · US$4.99</a>
             </div>
-            <div class="stack when-soon"><span class="soon-tag">Coming to Amazon soon</span></div>
-            <p class="note when-soon">Want to hear the day it goes live? <a href="mailto:frederickapaloo88@gmail.com?subject=Notify%20me%20about%20The%20Eden%20Within">Email me</a> and I'll let you know.</p>
+            <div class="stack when-soon"><span class="soon-tag">Edition details to follow</span></div>
           </aside>
         </div>
       </div>
@@ -581,7 +579,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
    1. LINKS: paste these when they are ready. Empty = "coming soon" state.
    =================================================================== */
 var LINKS = {
-  amazon: "https://www.amazon.com/dp/9988428545",
   kindle: "https://www.amazon.com/dp/B0GX2WJGBL"
 };
 
@@ -728,11 +725,12 @@ var COVER_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUE
 
   /* ---------- links: buy + give ---------- */
   var buy = document.getElementById('buy');
-  if (LINKS.amazon){
-    document.getElementById('amazon-btn').href = LINKS.amazon;
-    var k = document.getElementById('kindle-btn');
-    if (LINKS.kindle) k.href = LINKS.kindle; else k.style.display='none';
+  var k = document.getElementById('kindle-btn');
+  if (LINKS.kindle){
+    k.href = LINKS.kindle;
     buy.classList.add('live');
+  } else {
+    k.style.display='none';
   }
   /* ---------- optional online giving link ---------- */
   if (GIVE.online){
