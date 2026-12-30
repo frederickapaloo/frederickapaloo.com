@@ -233,12 +233,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .dot::before{content:"";position:absolute;inset:-12px -2px}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .slide{transition:none} .card{transition:none} }
 </style>
-</head>
+<style id="dashboard-style">
+[hidden]{display:none!important} body{background:#f4f2e9} .nav .wrap{max-width:1440px}.nav ul{gap:clamp(10px,1.6vw,24px)}.nav .brand{font-family:Georgia,serif}.nav .brand small{display:block;font:600 10px system-ui;letter-spacing:.17em;color:#dfb66b;text-transform:uppercase}
+#home:not(.on-dashboard)>.show{display:none}
+#home.on-dashboard>.show{display:none}
+#home.on-dashboard>section{display:none}
+#home:not(.on-dashboard)>section:not(.page-active){display:none}
+#home:not(.on-dashboard)>section.page-active{display:block;min-height:65vh}
+#dashboard{display:none}#home.on-dashboard #dashboard{display:block}
+.hero-review{height:clamp(420px,48vw,620px);position:relative;background:#203b2d;color:white;overflow:hidden}
+.review-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;background-size:cover;background-position:center;display:flex;align-items:center}
+.review-slide.active{opacity:1;visibility:visible}.review-slide:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,26,19,.91),rgba(16,33,24,.62) 45%,rgba(16,33,24,.15)),linear-gradient(0deg,rgba(9,20,14,.4),transparent 45%)}
+.review-content{position:relative;padding:25px 7% 65px;width:100%;max-width:1440px;margin:auto}.review-kicker{font:700 12px system-ui;letter-spacing:.2em;text-transform:uppercase;color:#f1c77b}.review-content h1,.review-content h2{font:400 clamp(42px,6.7vw,94px)/1.02 Georgia,serif;letter-spacing:-.035em;max-width:850px;margin:15px 0 22px}.review-content p{font:clamp(16px,1.7vw,23px)/1.4 system-ui;max-width:500px;margin:0 0 25px}.review-cta{display:inline-block;background:#dfb360;color:#17291f;border-radius:30px;padding:13px 21px;font:650 16px system-ui;text-decoration:none}
+.review-controls{position:absolute;bottom:20px;left:7%;right:5%;display:flex;align-items:center;gap:9px;z-index:2}.review-dot{height:6px;width:38px;border:0;border-radius:4px;background:#ffffff80;padding:0;position:relative}.review-dot:after{content:"";position:absolute;inset:-10px 0}.review-dot.active{background:#e6b95e}.review-controls .spacer{flex:1}.review-control{background:#14251eaa;color:white;border:1px solid #ffffff80;border-radius:50%;width:38px;height:38px;font:18px system-ui}
+.review-dashboard{max-width:1440px;margin:auto;padding:34px 5% 42px}.review-heading{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #d4d9cc;padding-bottom:15px;margin-bottom:20px;gap:12px}.review-heading h2{font:400 clamp(26px,3.4vw,44px)/1.1 Georgia,serif;margin:0;max-width:none}.review-heading span{font:14px system-ui;color:#617365}
+.review-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.review-tile{position:relative;min-height:180px;overflow:hidden;border-radius:5px;background:#294d37 center/cover;display:flex;align-items:end;color:white;box-shadow:0 3px 10px #14251e16;text-decoration:none;transition:transform .2s}.review-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10251ef5,#14251e16 90%)}.review-tile:hover{transform:translateY(-3px)}.review-tile span{position:relative;width:100%;padding:16px 17px;display:flex;justify-content:space-between;font:500 25px Georgia,serif}.review-tile b{font:18px system-ui;color:#f2cb83}
+.review-back{display:none;padding:16px 5%;background:#e3e9df;font:600 14px system-ui}.review-back a{color:#294d37;text-decoration:none}#home:not(.on-dashboard) .review-back{display:block}
+@media(max-width:950px){.review-tiles{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.hero-review{height:430px}.review-content{padding-left:6%}.review-tiles{gap:10px}.review-tile{min-height:125px}.review-tile span{font-size:19px;padding:12px}.review-heading span{display:none}}
+@media(prefers-reduced-motion:reduce){.review-slide,.review-tile{transition:none}}
+</style></head>
 <body>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#home">Frederick E. Apaloo</a>
+    <a class="brand" href="#home">Frederick E. Apaloo<small>Ministry &amp; Teaching</small></a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav aria-label="Main">
       <ul id="menu">
@@ -255,7 +273,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   </div>
 </header>
 
-<main id="home">
+<main id="home"><div id="dashboard"><div class="hero-review" role="region" aria-roledescription="carousel" aria-label="Featured ministry"><div class="review-slide active" style="background-image:url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1800&q=85')"><div class="review-content"><div class="review-kicker">Welcome to the ministry</div><h1>Growing in Christ.<br>Living His Truth.</h1><a class="review-cta" href="#ministry">Explore the ministry →</a></div></div><div class="review-slide" style="background-image:url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=1800&q=85')"><div class="review-content"><div class="review-kicker">Featured book</div><h2>The Eden Within</h2><p>Guarding the Garden of Your Heart</p><a class="review-cta" href="#book">Discover the book →</a></div></div><div class="review-slide" style="background-image:url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1800&q=85')"><div class="review-content"><div class="review-kicker">Listen &amp; grow</div><h2>Messages for everyday life.</h2><a class="review-cta" href="#podcast">Explore the podcast →</a></div></div><div class="review-slide" style="background-image:url('https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1800&q=85')"><div class="review-content"><div class="review-kicker">Community outreach</div><h2>100 Plates of Love</h2><p>The Love of Christ in Action</p><a class="review-cta" href="#projects">Explore the project →</a></div></div><div class="review-controls"><button class="review-dot active" aria-label="Slide 1"></button><button class="review-dot" aria-label="Slide 2"></button><button class="review-dot" aria-label="Slide 3"></button><button class="review-dot" aria-label="Slide 4"></button><span class="spacer"></span><button class="review-control" id="review-prev" aria-label="Previous slide">‹</button><button class="review-control" id="review-next" aria-label="Next slide">›</button><button class="review-control" id="review-pause" aria-label="Pause slideshow">Ⅱ</button></div></div><div class="review-dashboard"><div class="review-heading"><h2>Explore the ministry</h2><span>Select a category</span></div><div class="review-tiles"><a class="review-tile" href="#ministry" style="background-image:url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=900&q=85')"><span>Ministry<b>↗</b></span></a><a class="review-tile" href="#about" style="background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900&q=85')"><span>About<b>↗</b></span></a><a class="review-tile" href="#book" style="background-image:url('https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?w=900&q=85')"><span>Books<b>↗</b></span></a><a class="review-tile" href="#teachings" style="background-image:url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=900&q=85')"><span>Teachings<b>↗</b></span></a><a class="review-tile" href="#podcast" style="background-image:url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=900&q=85')"><span>Podcast<b>↗</b></span></a><a class="review-tile" href="#projects" style="background-image:url('https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&q=85')"><span>Projects<b>↗</b></span></a><a class="review-tile" href="#gallery" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=85')"><span>Gallery<b>↗</b></span></a><a class="review-tile" href="#connect" style="background-image:url('https://images.unsplash.com/photo-1427751840561-9852520f8ce8?w=900&q=85')"><span>Connect<b>↗</b></span></a></div></div></div><div class="review-back"><a href="#home">← Back to dashboard</a></div>
 
   <!-- ============ HOME SLIDESHOW ============
        Slides are defined in the SLIDES list in the script at the bottom. -->
@@ -763,5 +781,15 @@ var COVER_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUE
   });
 })();
 </script>
-</body>
+<script>
+(function(){
+const home=document.getElementById('home'), sections=[...home.querySelectorAll(':scope > section')], ids=["ministry","about","book","teachings","podcast","projects","gallery","connect"];
+function route(){let id=location.hash.slice(1)||'home';if(id==='books')id='book';const page=sections.find(s=>s.id===id);home.classList.toggle('on-dashboard',!page);sections.forEach(s=>s.classList.toggle('page-active',s===page));document.querySelectorAll('.nav a.link').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0);if(!page)start();else stop();}
+const slides=[...document.querySelectorAll('.review-slide')],dots=[...document.querySelectorAll('.review-dot')],hero=document.querySelector('.hero-review');let n=0,paused=false,timer=null;
+function show(i){n=(i+slides.length)%slides.length;slides.forEach((s,j)=>{s.classList.toggle('active',j===n);s.inert=j!==n;s.setAttribute('aria-hidden',j===n?'false':'true')});dots.forEach((d,j)=>{d.classList.toggle('active',j===n);d.setAttribute('aria-current',j===n?'true':'false')})}
+function stop(){clearInterval(timer);timer=null}function start(){stop();if(!paused&&!document.hidden&&home.classList.contains('on-dashboard')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(n+1),8000)}
+dots.forEach((d,i)=>d.onclick=()=>{show(i);start()});document.getElementById('review-prev').onclick=()=>{show(n-1);start()};document.getElementById('review-next').onclick=()=>{show(n+1);start()};document.getElementById('review-pause').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'▶':'Ⅱ';e.currentTarget.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');start()};
+hero.addEventListener('mouseenter',stop);hero.addEventListener('mouseleave',start);hero.addEventListener('focusin',stop);hero.addEventListener('focusout',start);document.addEventListener('visibilitychange',start);window.addEventListener('hashchange',route);show(0);route();
+})();
+</script></body>
 </html>
