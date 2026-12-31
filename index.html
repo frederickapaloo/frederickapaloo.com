@@ -766,6 +766,18 @@ var COVER_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUE
   });
   showPanel('panel-prayer', false);
 
+  /* A personal prayer reply needs a valid email address. */
+  var prayer = document.getElementById('panel-prayer');
+  var prayerEmail = prayer.querySelector('input[name="email"]');
+  function syncPrayerReply(){
+    var wantsReply = prayer.querySelector('input[name="reply"]:checked').value === 'Yes, email me back';
+    prayerEmail.required = wantsReply;
+    prayerEmail.setAttribute('aria-required', wantsReply ? 'true' : 'false');
+  }
+  prayer.addEventListener('change', syncPrayerReply);
+  prayer.addEventListener('reset', function(){ setTimeout(syncPrayerReply, 0); });
+  syncPrayerReply();
+
   /* ---------- forms (Netlify Forms) ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('.js-form'), function(form){
     var status = form.querySelector('.status');
