@@ -325,7 +325,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div class="wrap">
       <p class="eyebrow">Ministry in moments</p>
       <h2>Snapshots of faith in action.</h2>
-      <p class="ministry-intro">A growing collection of moments from preaching, teaching, ministry gatherings and community outreach. Photographs and event highlights will be added here as they become available.</p>
+      <p class="ministry-intro">A collection of moments from preaching, teaching, ministry gatherings and community outreach.</p>
+      <div id="gallery-collection" class="gallery-collection" aria-live="polite"></div>
+      <dialog id="gallery-viewer" aria-label="Photograph viewer">
+        <button type="button" id="gallery-close" aria-label="Close photograph">Close ×</button>
+        <img id="gallery-full" alt="">
+        <p id="gallery-caption"></p>
+      </dialog>
     </div>
   </section>
 
@@ -789,6 +795,32 @@ var COVER_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUE
         .catch(function(){ status.textContent = 'That did not send. Please email frederickapaloo88@gmail.com directly.'; });
     });
   });
+})();
+</script>
+<style>
+.gallery-collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:24px}
+.gallery-collection button{border:0;padding:0;background:#e3e9df;color:#203b2d;text-align:left;border-radius:6px;overflow:hidden;cursor:pointer}
+.gallery-collection img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery-collection span{display:block;padding:12px;font:600 16px system-ui}
+#gallery-viewer{border:0;border-radius:8px;max-width:min(90vw,1000px);max-height:90vh;background:#f4f2e9;color:#203b2d;padding:16px}
+#gallery-viewer::backdrop{background:#0b1a13cc}
+#gallery-full{display:block;max-width:100%;max-height:65vh;object-fit:contain;margin:auto}
+#gallery-close{display:block;margin:0 0 12px auto;border:1px solid #294d37;border-radius:20px;padding:8px 16px;background:transparent;color:#203b2d;cursor:pointer}
+</style>
+<script>
+(function(){
+/* Add only approved, locally hosted photographs. Each entry needs src, alt and caption. */
+const photos=[];
+const collection=document.getElementById('gallery-collection'), viewer=document.getElementById('gallery-viewer');
+if(!photos.length){const p=document.createElement('p');p.textContent='Photographs will be added here as they become available.';collection.appendChild(p);}
+photos.forEach(photo=>{
+ const button=document.createElement('button');button.type='button';
+ const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt;img.loading='lazy';
+ const caption=document.createElement('span');caption.textContent=photo.caption;
+ button.append(img,caption);collection.appendChild(button);
+ button.addEventListener('click',()=>{document.getElementById('gallery-full').src=photo.src;document.getElementById('gallery-full').alt=photo.alt;document.getElementById('gallery-caption').textContent=photo.caption;viewer.showModal();});
+});
+document.getElementById('gallery-close').addEventListener('click',()=>viewer.close());
 })();
 </script>
 <script>
